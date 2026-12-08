@@ -38,11 +38,8 @@ struct PlayView: View {
                     }
                     .padding(.horizontal, 24)
                 } else {
-                    BoardArea(board: board)
+                    BoardArea(board: board, footer: true)
                         .padding(.horizontal, 10)
-                    CompactProgress(board: board)
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 8)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -88,13 +85,15 @@ struct PlayView: View {
 struct BoardArea: View {
     @Environment(AppModel.self) private var model
     let board: Board
+    /// 普通の iPhone：盤のすぐ下に進み具合を置く（画面の下を空けない）
+    var footer = false
     @State private var pinchStart: CGFloat?
     @State private var panStart: CGSize?
 
     var body: some View {
         GeometryReader { geo in
-            let m = BoardMetrics(pattern: board.pattern, fit: geo.size)
-            ZStack {
+            let m = BoardMetrics(pattern: board.pattern, fit: CGSize(width: geo.size.width, height: geo.size.height - (footer ? 100 : 0)))
+            VStack(spacing: 10) {
                 BoardCanvas(board: board, metrics: m)
                     .frame(width: m.width, height: m.height)
                     .contentShape(Rectangle())
@@ -102,6 +101,11 @@ struct BoardArea: View {
                     .modifier(Shake(amount: model.still ? 0 : 7, tick: model.shakeTick))
                     .scaleEffect(model.zoom)
                     .offset(model.pan)
+                    .zIndex(1)
+                if footer {
+                    CompactProgress(board: board)
+                        .padding(.horizontal, 6)
+                }
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
             .clipped()
