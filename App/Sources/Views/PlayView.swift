@@ -127,7 +127,8 @@ struct BoardArea: View {
                     model.pan = CGSize(width: s.width + v.translation.width * model.zoom, height: s.height + v.translation.height * model.zoom)
                     return
                 }
-                guard let (r, c) = cellAt(v.location, m) else { return }
+                guard let cell = cellAt(v.location, m) else { return }
+                let (r, c) = cell
                 if model.boardStrokeIdle {
                     model.beginStroke(at: r * m.size + c)
                 } else {

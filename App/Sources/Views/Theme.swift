@@ -38,6 +38,8 @@ enum Theme {
 
 /// 生成りの布と、窓の格子の影が落ちる午後の光（1 回だけ描く）
 struct LinenBackground: View, Equatable {
+    nonisolated static func == (a: LinenBackground, b: LinenBackground) -> Bool { true }
+
     var body: some View {
         Canvas(rendersAsynchronously: false) { ctx, size in
             ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Theme.linen))

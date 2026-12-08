@@ -1,21 +1,21 @@
 {
   "_doc": "App Store Connect に API で入れる情報（.github/workflows/asc.yml の metadata が読む）。文字数：name・subtitle 30、keywords 100（カンマ区切り）、promotionalText 170、description 4000。カテゴリの ID は EDUCATION・PRODUCTIVITY・UTILITIES・LIFESTYLE・HEALTH_AND_FITNESS など。審査への提出と App プライバシーの申告は本人が行う。",
   "locale": "ja",
-  "name": "",
-  "subtitle": "",
-  "primaryCategory": "",
-  "secondaryCategory": "",
+  "name": "ひと針ロジック：数字で縫う刺繍",
+  "subtitle": "推理で縫って、壁に飾るパズル",
+  "primaryCategory": "GAMES",
+  "secondaryCategory": "ENTERTAINMENT",
   "supportUrl": "https://github.com/enludus-daily/app-20261208-cross-stitch/issues",
   "privacyPolicyUrl": "https://github.com/enludus-daily/app-20261208-cross-stitch/blob/main/PRIVACY.md",
-  "keywords": "",
-  "promotionalText": "",
-  "description": "",
-  "whatToTest": "",
+  "keywords": "ノノグラム,クロスステッチ,刺繍,パズル,脳トレ,ロジック,ピクセルアート,毎日,手芸,推理,数字,ドット絵",
+  "promotionalText": "数字の手がかりでマスを埋めると、色糸で縫われていく。毎日ひとつの図案を仕上げて、刺繍枠ごと「わたしの壁」に飾ろう。広告なし。",
+  "description": "ひと針ロジックは、色つきのノノグラム（数字の推理で絵を描くパズル）と刺繍を合わせたパズルです。\n\n行と列の数字は、続けて縫う目の数。札の色が糸の色です。推理で確かな目を縫っていくと、生成りの布にクロスステッチの絵が浮かび上がります。\n\n■ 遊び方\n・糸を選んで布をなぞると、まっすぐまとめて縫えます\n・まちがえると糸が 1 本ほつれ、3 本でほどけます\n・困ったら「糸通し」が確かな目を 1 列ぶん縫ってくれます\n・すべての図案は、行と列の推理だけで必ず解けます（勘で置く場面はありません）\n\n■ 毎日の図案と、わたしの壁\n・毎日ひとつ、全員同じ図案。週に 1 回は 20×20 の大きな図案\n・仕上げた刺繍は、その日の釘にかかり、1 か月で 30 枠の壁になります\n\n■ 図案\n・ハート、ティーポット、灯台、きつね、海辺のヨットなど 61 枚（10×10・15×15・20×20）\n\n■ Pro（買い切り）\n・図案 61 枚すべてと季節の図案\n・過ぎた 30 日の毎日の図案\n・刺繍枠 3 種類\n\n記録はこの端末の中だけに保存します。アカウント・広告・解析はありません。",
+  "whatToTest": "今日の図案を縫って仕上げ（糸を選んでなぞる・縫わない・糸通し）、仕上がりのシートから壁に飾れるか。3 回まちがえるとほどけるか。図案集・わたしの壁・設定・Pro の画面。英語の端末でも確かめてください。",
   "en-US": {
-    "name": "",
-    "subtitle": "",
-    "keywords": "",
-    "promotionalText": "",
-    "description": ""
+    "name": "Stitch Logic: Cross-Stitch",
+    "subtitle": "Solve logic, stitch the art",
+    "keywords": "nonogram,griddler,hanjie,logic,puzzle,cross stitch,embroidery,pixel art,brain,daily,craft",
+    "promotionalText": "Fill the grid by the numbers and each cell is stitched in colored thread. Finish one pattern a day and hang the hoop on your wall. No ads.",
+    "description": "Stitch Logic blends color nonogram puzzles with cross-stitch.\n\nThe numbers along each row and column tell you how many stitches run together, and each tag's color is the thread. Stitch only what the clues make certain, and a cross-stitch picture appears on the linen.\n\nHOW IT PLAYS\n- Pick a thread and drag along a row or column to stitch a line\n- A wrong stitch frays a thread; three and the piece unravels\n- Stuck? The Threader stitches one certain line for you\n- Every pattern can be solved by row-and-column logic alone. No guessing.\n\nA DAILY PATTERN AND YOUR WALL\n- One shared pattern every day, with a big 20×20 piece once a week\n- Each finished piece hangs on that day's nail. A month makes a wall of hoops.\n\nPATTERNS\n- 61 hand-made pieces: a heart, a teapot, a lighthouse, a fox, a seaside sail and more (10×10, 15×15, 20×20)\n\nPRO (ONE-TIME PURCHASE)\n- All 61 patterns, seasonal ones included\n- The past 30 daily patterns\n- Three more hoops\n\nYour progress stays on this device. No accounts, ads, or analytics."
   }
 }

@@ -8,6 +8,11 @@ enum Mark: Equatable, Hashable, Sendable {
 
     var isSet: Bool { self != .none }
 
+    var isStitch: Bool {
+        if case .stitch = self { return true }
+        return false
+    }
+
     /// 保存用の数：0 なし、-1 ばつ、-2 直したばつ、1... 色、101... 直した縫い目
     var code: Int {
         switch self {
@@ -72,7 +77,7 @@ struct Board: Equatable, Sendable {
     var isOver: Bool { isLost || isComplete }
     var threadsLeft: Int { max(0, Board.maxMistakes - mistakes) }
     var hintsLeft: Int { max(0, Board.maxHints - hintsUsed) }
-    var stitched: Int { marks.filter { if case .stitch(_, _) = $0 { true } else { false } }.count }
+    var stitched: Int { marks.filter(\.isStitch).count }
     var progress: Double { Double(stitched) / Double(max(1, pattern.stitchCount)) }
     var isStarted: Bool { marks.contains { $0 != .none } }
 
@@ -180,7 +185,7 @@ enum AutoPlayer {
     static func random(_ pattern: Pattern, seed: UInt64) -> Board {
         var board = Board(pattern: pattern)
         var rng = SeededRandom(seed: seed)
-        let tools: [Tool] = [.cross] + (1...pattern.threads.count).map { .thread($0) }
+        let tools: [Tool] = [.cross] + (1...pattern.threads.count).map { Tool.thread($0) }
         while !board.isOver {
             let open = board.marks.indices.filter { board.marks[$0] == .none }
             guard let i = open.randomElement(using: &rng), let t = tools.randomElement(using: &rng) else { break }

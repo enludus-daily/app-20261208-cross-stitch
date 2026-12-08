@@ -1,6 +1,6 @@
 import Foundation
 
-/// 色つきのお絵かきロジックの解き手（行と列の推理だけ）。scripts/patterns/solver.py と同じ決まり。
+/// 色つきのノノグラムの解き手（行と列の推理だけ）。scripts/patterns/solver.py と同じ決まり。
 /// 各マスにあり得る値（0＝縫わない、1...＝色）の集合を、列ごとの「あり得る置き方の全部」で絞る。
 enum Solver {
     typealias Cell = Set<Int>

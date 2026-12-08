@@ -6,3 +6,14 @@
 - アプリを削除すると、保存したデータも消えます。
 
 お問い合わせ: https://github.com/enludus-daily/app-20261208-cross-stitch/issues
+
+---
+
+# Privacy Policy (Stitch Logic)
+
+- This app does **not collect** any data, including personal information. There are no accounts.
+- Everything you make in the app is stored **only on your iPhone**. Nothing is sent to the developer or any third party.
+- No ads, analytics, or tracking.
+- Deleting the app deletes its data.
+
+Contact: https://github.com/enludus-daily/app-20261208-cross-stitch/issues

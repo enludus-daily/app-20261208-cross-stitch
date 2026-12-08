@@ -329,8 +329,9 @@ final class AppModel {
 
     private func presentResult(after seconds: Double) {
         if seconds <= 0 { activeSheet = .result; return }
-        Task { @MainActor in
+        Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(Int(seconds * 1000)))
+            guard let self else { return }
             if self.summary != nil, self.screen == .play { self.activeSheet = .result }
         }
     }
@@ -360,7 +361,7 @@ final class AppModel {
     func scheduleSave() {
         guard persists else { return }
         saveTask?.cancel()
-        saveTask = Task { @MainActor [weak self] in
+        saveTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(800))
             guard !Task.isCancelled else { return }
             self?.save.store()
@@ -378,7 +379,7 @@ final class AppModel {
         banner = text
         bannerTask?.cancel()
         guard !freezeBanner else { return }
-        bannerTask = Task { @MainActor [weak self] in
+        bannerTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(2200))
             guard !Task.isCancelled else { return }
             self?.banner = nil
