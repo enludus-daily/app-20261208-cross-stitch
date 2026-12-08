@@ -32,6 +32,7 @@ struct PlayView: View {
                 if sizeClass == .regular {
                     HStack(alignment: .top, spacing: 24) {
                         BoardArea(board: board)
+                            .frame(maxHeight: 640)
                         SidePanel(board: board)
                             .frame(width: 300)
                     }
@@ -102,7 +103,7 @@ struct BoardArea: View {
                     .scaleEffect(model.zoom)
                     .offset(model.pan)
             }
-            .frame(width: geo.size.width, height: geo.size.height)
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
             .clipped()
             .contentShape(Rectangle())
             .simultaneousGesture(pinch)

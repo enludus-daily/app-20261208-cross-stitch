@@ -68,6 +68,7 @@ struct ResultSheet: View {
                             }
                         }
                         .frame(maxWidth: 280)
+                        .padding(.top, 18)
                         .rotationEffect(.degrees(lifted ? -2 : 0))
                         .scaleEffect(lifted ? 1 : 0.88)
                         .offset(y: lifted ? -6 : 8)
