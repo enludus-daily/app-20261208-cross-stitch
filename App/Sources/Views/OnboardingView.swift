@@ -54,14 +54,14 @@ struct OnboardingView: View {
                 }
                 if model.onboardingPage < 2 {
                     Button {
-                        withAnimation(.easeOut(duration: 0.25)) { model.onboardingPage += 1 }
+                        withAnimation(model.still ? nil : .easeOut(duration: 0.25)) { model.onboardingPage += 1 }
                         Sound.play(.tap, on: model.soundOn)
                     } label: { Text(tr("つぎへ", "Next")) }
                     .buttonStyle(StitchButtonStyle())
                     .accessibilityIdentifier("main.onboardNext")
                 } else {
                     Button {
-                        withAnimation(.easeOut(duration: 0.35)) { model.onboarded = true }
+                        withAnimation(model.still ? nil : .easeOut(duration: 0.35)) { model.onboarded = true }
                         Sound.play(.line, on: model.soundOn)
                     } label: { Text(tr("机に向かう", "Sit down at the table")) }
                     .buttonStyle(StitchButtonStyle())

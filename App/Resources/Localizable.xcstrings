@@ -23,6 +23,17 @@
         }
       }
     },
+    "%d 枚": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d"
+          }
+        }
+      }
+    },
     "%d×%d の布に、糸 %d 色。何が浮かぶかは縫ってのお楽しみ": {
       "extractionState": "manual",
       "localizations": {
@@ -45,6 +56,17 @@
         }
       }
     },
+    "1 枚あたり約 ¥%d。広告も月額もありません。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About ¥%d per pattern. No ads, no subscription."
+          }
+        }
+      }
+    },
     "15×15・20×20 の大きな図案と、季節の図案 10 枚": {
       "extractionState": "manual",
       "localizations": {
@@ -63,6 +85,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "After three frayed threads the embroidery unravels. Stitch only the cells the clues make certain."
+          }
+        }
+      }
+    },
+    "No.%d・糸 %d 色": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No.%d · %d colors"
           }
         }
       }
@@ -133,6 +166,17 @@
         }
       }
     },
+    "いちばん大きい数字の列から縫うと早い": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with the biggest numbers"
+          }
+        }
+      }
+    },
     "いまは購入できません。通信を確かめて、あとでもう一度": {
       "extractionState": "manual",
       "localizations": {
@@ -151,6 +195,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try"
+          }
+        }
+      }
+    },
+    "おためし 1 枚": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 trial"
           }
         }
       }
@@ -316,17 +371,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beech hoop"
-          }
-        }
-      }
-    },
-    "まだ秘密": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A secret"
           }
         }
       }
@@ -551,6 +595,17 @@
         }
       }
     },
+    "今日・きのう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today, yesterday"
+          }
+        }
+      }
+    },
     "今月": {
       "extractionState": "manual",
       "localizations": {
@@ -727,6 +782,17 @@
         }
       }
     },
+    "大きな図案": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big pieces"
+          }
+        }
+      }
+    },
     "季節の図案": {
       "extractionState": "manual",
       "localizations": {
@@ -815,6 +881,17 @@
         }
       }
     },
+    "数字の札がうすくなった列は、もう縫い終わり": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faded tags mean that line is done"
+          }
+        }
+      }
+    },
     "数字は、続けて縫う目の数。札の色が糸の色です。": {
       "extractionState": "manual",
       "localizations": {
@@ -859,6 +936,17 @@
         }
       }
     },
+    "毎日の図案": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily pattern"
+          }
+        }
+      }
+    },
     "毎日の図案を仕上げると、その日の釘に枠がかかります。月末には 1 か月の刺繍がそろいます。": {
       "extractionState": "manual",
       "localizations": {
@@ -877,6 +965,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "One shared pattern every day. Each finished piece goes on your wall — a month of hoops."
+          }
+        }
+      }
+    },
+    "無料": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
           }
         }
       }
@@ -1152,6 +1251,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "How to play"
+          }
+        }
+      }
+    },
+    "過ぎた 30 日": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past 30 days"
           }
         }
       }

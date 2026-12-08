@@ -39,6 +39,9 @@ struct PlayView: View {
                 } else {
                     BoardArea(board: board)
                         .padding(.horizontal, 10)
+                    CompactProgress(board: board)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 8)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -290,6 +293,50 @@ struct SidePanel: View {
     }
 }
 
+/// 普通の iPhone の盤の下：縫った所だけの刺繍と、糸の進み具合
+struct CompactProgress: View {
+    @Environment(AppModel.self) private var model
+    let board: Board
+
+    var body: some View {
+        HStack(spacing: 14) {
+            HoopView(style: model.hoop, lineWidth: 5) {
+                EmbroideryView(pattern: board.pattern, marks: board.marks, holes: false)
+            }
+            .frame(width: 70, height: 70)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(trf("縫った目 %d / %d", "Stitched %d / %d", board.stitched, board.pattern.stitchCount))
+                    .font(Theme.number(15))
+                    .foregroundStyle(Theme.ink)
+                // 糸の色ごとの進み（色糸の帯）
+                HStack(spacing: 3) {
+                    ForEach(Array(board.pattern.threads.enumerated()), id: \.offset) { i, t in
+                        let total = board.pattern.cells.filter { $0 == i + 1 }.count
+                        let done = board.marks.filter { $0 == .stitch(i + 1, mended: false) || $0 == .stitch(i + 1, mended: true) }.count
+                        GeometryReader { g in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(t.color.opacity(0.22))
+                                Capsule().fill(t.color).frame(width: g.size.width * CGFloat(done) / CGFloat(max(1, total)))
+                            }
+                        }
+                        .frame(height: 8)
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                Text(board.isStarted ? tr("数字の札がうすくなった列は、もう縫い終わり", "Faded tags mean that line is done")
+                                     : tr("いちばん大きい数字の列から縫うと早い", "Start with the biggest numbers"))
+                    .font(Theme.label(12, .semibold))
+                    .foregroundStyle(Theme.inkSoft)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+            }
+            Spacer(minLength: 0)
+        }
+        .swatch(padding: 10)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// 下に固定した道具：糸のかせ・縫わない・戻す・糸通し・拡大と移動
 struct ToolBar: View {
     @Environment(AppModel.self) private var model
@@ -297,15 +344,16 @@ struct ToolBar: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 14) {
+            HStack(spacing: board.pattern.threads.count > 6 ? 6 : 12) {
                     ForEach(Array(board.pattern.threads.enumerated()), id: \.offset) { i, t in
                         Button {
                             model.select(.thread(i + 1))
                         } label: {
                             SkeinView(color: t.color, selected: model.tool == .thread(i + 1) && !model.moving)
-                                .frame(width: 52, height: 24)
+                                .frame(maxWidth: 52)
+                                .frame(height: 24)
                                 .padding(.vertical, 10)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(trf("%@ の糸で縫う", "Stitch with %@", t.name))
@@ -326,10 +374,9 @@ struct ToolBar: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("main.skip")
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 2)
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 2)
             HStack(spacing: 10) {
                 Button { model.undo() } label: {
                     Label(tr("戻す", "Undo"), systemImage: "arrow.uturn.backward")

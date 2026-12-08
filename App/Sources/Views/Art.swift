@@ -96,9 +96,8 @@ struct HoopView<Content: View>: View {
                 content
                     .frame(width: inner * 0.74, height: innerHeight(inner) * 0.74)
                 // 布のたるみの影
-                shape.stroke(Theme.weave.opacity(0.7), lineWidth: 3)
-                    .frame(width: inner - 3, height: innerHeight(inner) - 3)
-                    .blur(radius: 2)
+                shape.stroke(Theme.weave.opacity(0.45), lineWidth: 4)
+                    .frame(width: inner - 4, height: innerHeight(inner) - 4)
                 // 枠の木（内側と外側の 2 本の輪）
                 shape.stroke(ring, lineWidth: lineWidth)
                     .frame(width: side - lineWidth, height: innerHeight(inner) + lineWidth)

@@ -214,6 +214,8 @@ struct CollectionSheet: View {
         }
     }
 
+    private func number(_ p: Pattern) -> Int { (Catalog.all.firstIndex(of: p) ?? 0) + 1 }
+
     private func cell(_ p: Pattern) -> some View {
         let done = model.save.finished[p.id] != nil
         let open = model.canOpen(p)
@@ -229,7 +231,14 @@ struct CollectionSheet: View {
                     } else if let pr = model.save.progress[p.id] {
                         EmbroideryView(pattern: p, marks: pr.marks.map(Mark.init(code:)), holes: false).padding(16)
                     } else {
-                        Text("?").font(Theme.title(26)).foregroundStyle(Theme.swatchEdge)
+                        VStack(spacing: 5) {
+                            Text("\(p.size)×\(p.size)").font(Theme.number(13)).foregroundStyle(Theme.inkSoft)
+                            HStack(spacing: 3) {
+                                ForEach(Array(p.threads.prefix(5).enumerated()), id: \.offset) { _, t in
+                                    Circle().fill(t.color).frame(width: 9, height: 9)
+                                }
+                            }
+                        }
                     }
                     Circle().strokeBorder(Theme.beech, lineWidth: 5)
                     if !open {
@@ -249,7 +258,7 @@ struct CollectionSheet: View {
                     }
                 }
                 .frame(width: 88, height: 88)
-                Text(done ? p.name : (started ? tr("縫いかけ", "In progress") : (p.seasonal ? tr("季節の図案", "Seasonal") : tr("まだ秘密", "A secret"))))
+                Text(done ? p.name : (started ? tr("縫いかけ", "In progress") : (p.seasonal ? tr("季節の図案", "Seasonal") : trf("No.%d・糸 %d 色", "No.%d · %d colors", number(p), p.threads.count))))
                     .font(Theme.label(12, .semibold))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
@@ -438,6 +447,17 @@ struct PaywallSheet: View {
                                 tr("広告も月額もなし。家族で共有できます", "No ads, no subscription. Family Sharing on"))
                     }
                     .swatch(padding: 16)
+                    VStack(spacing: 0) {
+                        compareRow("", tr("無料", "Free"), "Pro", header: true)
+                        compareRow(tr("毎日の図案", "Daily pattern"), tr("今日・きのう", "Today, yesterday"), tr("過ぎた 30 日", "Past 30 days"))
+                        compareRow(tr("図案集", "Pattern book"), trf("%d 枚", "%d", Catalog.freeIDs.count), trf("%d 枚", "%d", Catalog.all.count))
+                        compareRow(tr("大きな図案", "Big pieces"), tr("おためし 1 枚", "1 trial"), "15×15 · 20×20")
+                        compareRow(tr("刺繍枠", "Hoop"), "1", "4")
+                    }
+                    .swatch(padding: 10)
+                    Text(trf("1 枚あたり約 ¥%d。広告も月額もありません。", "About ¥%d per pattern. No ads, no subscription.", 480 / (Catalog.all.count - Catalog.freeIDs.count) + 1))
+                        .font(Theme.label(13, .semibold))
+                        .foregroundStyle(Theme.ink)
                     Text(tr("「灯台」の図案は、買う前に 1 回試せます（図案集のふつう）。", "Try the Lighthouse pattern once before buying (Medium in the book)."))
                         .font(Theme.label(13))
                         .foregroundStyle(Theme.inkSoft)
@@ -495,6 +515,20 @@ struct PaywallSheet: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 12)
         }
+    }
+
+    private func compareRow(_ a: String, _ b: String, _ c: String, header: Bool = false) -> some View {
+        HStack {
+            Text(a).frame(maxWidth: .infinity, alignment: .leading)
+            Text(b).frame(width: 96)
+            Text(c).frame(width: 104).foregroundStyle(header ? Theme.walnut : Theme.ink)
+        }
+        .font(header ? Theme.label(13, .bold) : Theme.label(13))
+        .foregroundStyle(Theme.ink)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .padding(.vertical, 6)
+        .overlay(alignment: .bottom) { if !header { Rectangle().fill(Theme.swatchEdge.opacity(0.35)).frame(height: 0.5) } }
     }
 
     private func benefit(_ symbol: String, _ title: String, _ detail: String) -> some View {
